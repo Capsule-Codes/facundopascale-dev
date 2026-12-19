@@ -85,9 +85,9 @@ export const covers: CoverConfig[] = [
   {
     slug: 'orbys',
     title: 'Orbys',
-    tagline: 'Run your agency\nin full orbit.',
-    pill: 'AGENCY SAAS · MCP',
-    gradient: ['#F08A82', '#C9423D', '#8B1B1A', '#3A0F12'],
+    tagline: 'Your shop, online.\nAnd customers who come back.',
+    pill: 'ONLINE STORE · MERCADO PAGO',
+    gradient: ['#FFD066', '#F2A900', '#9A6A00', '#2E2100'],
     textColor: '#ffffff',
     logo: 'assets/orbys/logo.png',
     screenshots: ['assets/orbys/screenshot.png'],

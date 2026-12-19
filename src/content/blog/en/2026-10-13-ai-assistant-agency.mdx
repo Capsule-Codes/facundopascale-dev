@@ -1,6 +1,6 @@
 ---
 title: 'I gave my AI assistant access to how I run my agency'
-description: Orbys, the tool we run Capsule Codes with, has an MCP server. What the assistant can do, what it can't, and which part of that the code actually guarantees.
+description: The internal tool we run Capsule Codes with has an MCP server. What the assistant can do, what it can't, and which part of that the code actually guarantees.
 publishedAt: 2026-10-13
 tags: ['ai', 'mcp', 'agency']
 lang: en
@@ -14,7 +14,7 @@ Recently I realized I had unlogged hours on a client project. Before, that meant
 
 [FACU: la oración real que escribiste (sin el nombre del cliente) y qué te respondió el asistente]
 
-That works because [Orbys](/en/work/orbys/), the tool we use to run the agency, exposes an MCP (Model Context Protocol) server. It's the standard way to give an assistant like Claude a set of tools it can call: instead of the model "knowing" things about your business, you give it concrete functions with concrete parameters, and it decides when to call them.
+That works because the internal tool we use to run the agency exposes an MCP (Model Context Protocol) server. It's the standard way to give an assistant like Claude a set of tools it can call: instead of the model "knowing" things about your business, you give it concrete functions with concrete parameters, and it decides when to call them. (That tool started out as Orbys, but today [Orbys](/en/work/orbys/) is a different product: an online store for small businesses.)
 
 Sounds good. It also sounds dangerous. Giving a model access to your company's hours, expenses and billing is exactly the kind of decision you should think through twice. This post is about how I approached it, and about which parts of "the AI can't break anything" are guaranteed by the code and which parts are my own discipline.
 

@@ -94,9 +94,9 @@ export const fixtureProducts: ProductRow[] = [
     3,
     'orbys',
     'Orbys',
-    'https://www.getorbys.com',
-    'Gestión para agencias',
-    'Agency operations'
+    'https://getorbys.com',
+    'Tienda online para negocios chicos',
+    'Online store for small businesses'
   ),
 ];
 

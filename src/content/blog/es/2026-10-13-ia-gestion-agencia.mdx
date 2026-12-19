@@ -1,6 +1,6 @@
 ---
 title: 'Le di a mi asistente de IA acceso a la gestión de la agencia'
-description: Orbys, la herramienta con la que gestionamos Capsule Codes, tiene un servidor MCP. Qué puede hacer el asistente, qué no, y qué parte de eso garantiza el código.
+description: La herramienta interna con la que gestionamos Capsule Codes tiene un servidor MCP. Qué puede hacer el asistente, qué no, y qué parte de eso garantiza el código.
 publishedAt: 2026-10-13
 tags: ['ia', 'mcp', 'agencia']
 lang: es
@@ -14,7 +14,7 @@ Hace poco me di cuenta de que tenía horas sin cargar de un proyecto de un clien
 
 [FACU: la oración real que escribiste (sin el nombre del cliente) y qué te respondió el asistente]
 
-Eso funciona porque [Orbys](/es/trabajo/orbys/), la herramienta con la que gestionamos la agencia, expone un servidor MCP (Model Context Protocol). Es la forma estándar de darle a un asistente como Claude un conjunto de herramientas que puede llamar: en vez de que el modelo "sepa" cosas de tu negocio, le das funciones concretas, con parámetros concretos, y él decide cuándo llamarlas.
+Eso funciona porque la herramienta interna con la que gestionamos la agencia expone un servidor MCP (Model Context Protocol). Es la forma estándar de darle a un asistente como Claude un conjunto de herramientas que puede llamar: en vez de que el modelo "sepa" cosas de tu negocio, le das funciones concretas, con parámetros concretos, y él decide cuándo llamarlas. (Esa herramienta empezó llamándose Orbys, pero hoy [Orbys](/es/trabajo/orbys/) es otro producto: una tienda online para comercios chicos).
 
 Suena bien. También suena peligroso. Darle a un modelo acceso a las horas, los gastos y la facturación de tu empresa es exactamente el tipo de decisión que hay que pensar dos veces. Este post es sobre cómo lo resolví, y sobre qué partes de "la IA no puede romper nada" son una garantía del código y cuáles son disciplina mía.
 

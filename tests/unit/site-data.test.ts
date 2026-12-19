@@ -59,7 +59,7 @@ const productRow: ProductRow = {
   name: 'Orbys',
   translations: { es: { tagline: 'Tagline ES', description: 'Desc ES' }, en: { tagline: '' } },
   status: 'live',
-  url: 'https://www.getorbys.com',
+  url: 'https://getorbys.com',
   logo: null,
   brand_color: '#123456',
   show_on_personal: true,
@@ -152,7 +152,7 @@ describe('toProduct', () => {
     expect(en.description).toBe('Desc ES');
     expect(en.name).toBe('Orbys');
     expect(en.status).toBe('live');
-    expect(en.url).toBe('https://www.getorbys.com');
+    expect(en.url).toBe('https://getorbys.com');
   });
 
   it('omits logo and brandColor when null', () => {
@@ -396,8 +396,10 @@ describe('fetchers without Supabase env', () => {
     expect(products.map((p) => p.url)).toEqual([
       'https://www.stagionaly.com',
       'https://byelevate.app',
-      'https://www.getorbys.com',
+      'https://getorbys.com',
     ]);
+    expect(products[2]!.tagline).toBe('Tienda online para negocios chicos');
+    expect((await getProducts('en'))[2]!.tagline).toBe('Online store for small businesses');
 
     expect(await getContentLog('es')).toEqual([]);
     expect((await getSiteSettings('es')).email).toBeUndefined();
