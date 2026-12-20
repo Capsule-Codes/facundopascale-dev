@@ -1,5 +1,6 @@
 ---
 // Static output: prerendered as a meta-refresh page (HTTP 200), not a real 301.
-// A config-level `redirects: { '/': ... }` is not emitted by the Vercel adapter.
+// A config-level `redirects: { '/': ... }` is not emitted by the Vercel adapter, so production
+// redirects `/` in vercel.json; this page only serves `astro dev` and `astro preview`.
 return Astro.redirect('/es/', 301);
 ---

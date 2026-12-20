@@ -8,6 +8,7 @@ import portrait from '../../assets/facundo-portrait.jpg';
 import { isLocale, type Locale, localizedPath } from '../../lib/i18n';
 import { byLocale } from '../../lib/content';
 import { findCaseStudy } from '../../lib/case-studies';
+import { YOUTUBE_CHANNEL_URL, YOUTUBE_VIDEOS } from '../../lib/youtube';
 import {
   buildLog,
   getContentLog,
@@ -51,8 +52,7 @@ const caseStudyFor = (title: string) => {
 };
 const log = buildLog(contentLog, loc, 6);
 const orderedTestimonials = orderTestimonials(testimonials, 'Ricardo Mejia');
-const youtubeUrl = settings.socials.youtube;
-const youtubeEntry = log.find((e) => e.kind === 'youtube');
+const youtubeUrl = settings.socials.youtube || YOUTUBE_CHANNEL_URL;
 
 // Book-a-call goes straight to email when configured, otherwise to the contact page.
 const contactHref = settings.email ? `mailto:${settings.email}` : localizedPath('contact', loc);
@@ -97,8 +97,8 @@ const copy = {
     contentBefore: 'El proceso, ',
     contentAccent: 'en público.',
     youtubeKicker: 'PLANO · YOUTUBE',
-    youtubeFallback: 'Sigue el proceso en video',
-    youtubeCta: 'Ver en YouTube',
+    youtubeNote: '',
+    youtubeCta: 'Ver el canal en YouTube',
     logTitle: 'BUILD LOG · todo lo publicado',
     contactPlate: 'LÁMINA D · CONTACTO',
     contactBefore: '¿Tenés un proyecto? ',
@@ -161,8 +161,8 @@ const copy = {
     contentBefore: 'The process, ',
     contentAccent: 'in public.',
     youtubeKicker: 'DRAWING · YOUTUBE',
-    youtubeFallback: 'Follow the process on video',
-    youtubeCta: 'Watch on YouTube',
+    youtubeNote: 'Videos in Spanish.',
+    youtubeCta: 'See the channel on YouTube',
     logTitle: 'BUILD LOG · everything published',
     contactPlate: 'SHEET D · CONTACT',
     contactBefore: 'Got a project? ',
@@ -530,26 +530,54 @@ const meta = 'font-mono text-[11px] uppercase tracking-wide text-text-muted';
           <h2 id="content-title" class={h2Class}>
             {copy.contentBefore}<em>{copy.contentAccent}</em>
           </h2>
-          {
-            youtubeUrl && (
-              <a
-                href={youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={`group flex flex-col gap-3 ${focus}`}
-              >
-                <div class="relative flex aspect-video items-end bg-ink p-6 text-paper">
-                  <span class="absolute top-5 left-6 font-mono text-xs text-accent-brand">
-                    {copy.youtubeKicker}
-                  </span>
-                  <span class="max-w-[420px] text-[clamp(26px,3.4vw,44px)] leading-none">
-                    {youtubeEntry?.title ?? copy.youtubeFallback}
-                  </span>
-                </div>
-                <span class="font-mono text-xs group-hover:text-accent">{copy.youtubeCta} ↗</span>
-              </a>
-            )
-          }
+          <div data-youtube-videos class="flex flex-col gap-5">
+            <ul
+              class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-5 p-0"
+            >
+              {
+                YOUTUBE_VIDEOS.map((v, i) => (
+                  <li class="flex">
+                    <a
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={`group flex w-full min-w-0 flex-col gap-3 ${focus}`}
+                    >
+                      <div class="relative aspect-video overflow-hidden bg-ink">
+                        <img
+                          src={v.thumbnail}
+                          alt=""
+                          width="480"
+                          height="360"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
+                        />
+                        <span class="absolute top-3 left-3 bg-ink px-2 py-1 font-mono text-xs text-accent-brand">
+                          {copy.youtubeKicker} · C.{String(i + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <span
+                        lang={v.lang === loc ? undefined : v.lang}
+                        class="text-[22px] leading-tight group-hover:text-accent"
+                      >
+                        {v.title}
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            {copy.youtubeNote && <p class={`m-0 ${meta}`}>{copy.youtubeNote}</p>}
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`${linkAccent} self-start`}
+            >
+              {copy.youtubeCta} ↗
+            </a>
+          </div>
         </div>
 
         {

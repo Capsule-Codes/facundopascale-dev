@@ -1,57 +1,48 @@
 ---
 title: 'Orbys'
-tagline: 'Una suite de gestión para agencias que tu asistente de IA puede operar'
-description: 'Orbys es un SaaS multi-tenant para agencias: clientes, proyectos, control de horas con aprobaciones, facturación y reparto entre socios. Construido sobre Next.js y Supabase con row level security, y con un servidor MCP remoto dentro de la misma app.'
-seoDescription: 'SaaS multi-tenant para agencias: clientes, proyectos, horas, facturación y reparto entre socios. Next.js y Supabase con RLS, más un servidor MCP remoto.'
-publishedAt: 2026-04-10
+tagline: 'La tienda online para el local de barrio: pedidos, cobro con Mercado Pago y puntos'
+description: 'Orbys es una tienda online para comercios chicos de Argentina: kioscos, restós, panaderías y verdulerías. Carta online con pedidos en vivo, cobro con Mercado Pago, puntos para los clientes y 0% de comisión por pedido. Construido con Next.js 15 y Supabase.'
+seoDescription: 'Tienda online para kioscos, restós, panaderías y verdulerías: carta con pedidos, cobro con Mercado Pago y puntos. 0% de comisión. Next.js y Supabase.'
+publishedAt: 2026-12-19
 stack:
   - Next.js 15
   - React 19
   - Supabase
   - Postgres RLS
-  - Stripe
+  - Mercado Pago
   - next-intl
-  - Zod
   - Tailwind 4
-  - Sentry
-  - MCP
-  - Vitest
 role: 'Fundador · Fullstack'
 year: 2026
 links:
-  live: https://www.getorbys.com
+  live: https://getorbys.com
 coverImage: /images/work/orbys/cover.webp
 gallery:
   - src: /images/work/orbys/landing.webp
-    alt: 'Página de presentación de Orbys con el titular para gestionar tu empresa sin límites y una tarjeta flotante de métricas'
+    alt: 'Portada de getorbys.com con el titular "Tu local, online. Y que tus clientes vuelvan.", los botones para armar la tienda y ver una tienda de ejemplo, y un celular con la elección del medio de pago'
     kind: desktop
     width: 1440
     height: 1024
-  - src: /images/work/orbys/dashboard.webp
-    alt: 'Dashboard de Orbys con empleados activos, clientes, horas reportadas, facturación y un gráfico de línea de tiempo de proyectos'
+  - src: /images/work/orbys/landing-tienda.webp
+    alt: 'Sección "Se adapta a lo que vendés" de la landing de Orbys con cinco celulares: carta de kiosco, venta por kilo en una verdulería, encargo de torta con seña, seguimiento del pedido y puntos del cliente'
     kind: desktop
     width: 1440
-    height: 1040
-  - src: /images/work/orbys/proyectos.webp
-    alt: 'Vista de proyectos de Orbys con contadores de salud del portafolio, filtros por estado y tarjetas de proyecto con su progreso'
+    height: 1041
+  - src: /images/work/orbys/landing-panel.webp
+    alt: 'Panel de pedidos que muestra la landing de Orbys: pedidos del día, ventas, ticket promedio y un tablero con las columnas Nuevos, En preparación, Listos y En camino'
     kind: desktop
     width: 1440
-    height: 1040
-  - src: /images/work/orbys/clientes.webp
-    alt: 'Lista de clientes de Orbys con clientes activos, facturación mensual, indicador de riesgo y una tabla con búsqueda'
-    kind: desktop
-    width: 1440
-    height: 1040
-  - src: /images/work/orbys/control-horas.webp
-    alt: 'Pantalla de control de horas de Orbys con las horas del equipo, una cola de aprobación y un botón para aprobar todo'
-    kind: desktop
-    width: 1440
-    height: 1040
-  - src: /images/work/orbys/agenda.webp
-    alt: 'Agenda de Orbys con los vencimientos y entregas de tareas próximas agrupados por día, junto a un calendario mensual'
-    kind: desktop
-    width: 1440
-    height: 1040
+    height: 1144
+  - src: /images/work/orbys/tienda-ejemplo.webp
+    alt: 'Tienda de ejemplo Kiosco Don Tito en el celular: abierta 24 h, buscador de la carta, categorías y bebidas con su precio y un botón para agregar'
+    kind: phone
+    width: 780
+    height: 1690
+  - src: /images/work/orbys/tienda-ejemplo-producto.webp
+    alt: 'Detalle de un producto en la tienda de ejemplo: foto, precio, campo de aclaraciones, cantidad y botón para agregar al pedido'
+    kind: phone
+    width: 780
+    height: 1690
 lang: es
 translationId: orbys
 featured: true
@@ -62,36 +53,34 @@ import Callout from '@/components/mdx/Callout.astro';
 
 ## El problema
 
-Una agencia chica funciona con cinco herramientas que no se hablan entre sí. Los clientes viven en una planilla, las horas en una app de cronómetro, las facturas en otra herramienta y el reparto entre socios en la cabeza de alguien. A fin de mes alguien lo concilia a mano, y aprobar horas o averiguar qué está listo para facturar lleva un día. Yo quería un solo lugar donde el trabajo, el tiempo y el dinero fueran los mismos datos.
+Un kiosco, una rotisería, una panadería o una verdulería de barrio también quieren vender online, pero las opciones a mano no les quedan cómodas. Las apps de delivery se quedan con una parte de cada pedido y el cliente termina siendo de la app, no del local. Y una tienda online genérica no sabe nada de vender por kilo, de una milanesa con agregados o de una torta que se encarga con seña.
 
 ## La solución
 
-Orbys es un producto propio: una plataforma multi-tenant donde cada agencia tiene un workspace con clientes, proyectos y tareas, control de horas con un flujo de aprobación, facturación con Stripe, analítica y una sección de equipo y socios. Está en producción en getorbys.com, con la interfaz en español, inglés e italiano.
+Orbys es un producto propio: una tienda online para comercios chicos de Argentina. El local arma su carta en unos diez minutos, comparte el link por WhatsApp o Instagram y empieza a recibir pedidos. Cada comercio tiene su propio subdominio, como dontito.getorbys.com.
 
-Lo que más me gusta es que incluye un servidor MCP remoto. La misma app que sirve la interfaz web expone un endpoint de Model Context Protocol, así que un asistente de IA puede listar clientes, cargar horas, aprobar una planilla o preguntar qué está listo para facturar, con los mismos permisos que la persona dueña de la clave.
+Los pedidos caen en vivo en un panel, se cobran con Mercado Pago y se pueden imprimir como comanda. Los clientes suman puntos que canjean por premios, y el local lleva la caja del día en el mismo lugar. No hay comisión por pedido. Está en producción en getorbys.com.
 
-El stack es Next.js 15 con App Router y React 19, Supabase para autenticación y Postgres, Stripe, next-intl, Zod, Tailwind 4 y Sentry. Las capturas usan datos de prueba falsos.
+El stack es Next.js 15 con App Router y React 19, Tailwind 4, next-intl (español por defecto, inglés e italiano), Supabase para Postgres, autenticación y storage con row level security, y Mercado Pago para los cobros. Las capturas son de getorbys.com y de la tienda de ejemplo pública, Kiosco Don Tito.
 
 ## Stack y decisiones clave
 
-- **Aislamiento de tenants en la base de datos**: cada tabla de negocio lleva un `company_id`, y el row level security hace que una consulta no pueda salirse de su tenant, haga lo que haga el código de la aplicación. Hay 85 migraciones, y además el tenant se resuelve desde el subdominio en el middleware
-- **El servidor MCP vive dentro de la app**: es un route handler más una carpeta de herramientas agrupadas por dominio (workspace, operaciones, finanzas, entrega, control de horas), no un servicio aparte. Las solicitudes se autentican con una API key aprobada por un administrador como bearer token, y el transporte es sin estado, así que no hay un almacén de sesiones que operar
-- **Caché por tenant, invalidada por escrituras**: las consultas de analítica se cachean con una etiqueta por empresa, y las mutaciones que mueven los números (horas, facturas, gastos) revalidan esa etiqueta. La invalidación está envuelta para que un problema de caché nunca haga fallar una escritura que ya se confirmó
-- **Una política única de errores y origen para la API**: las solicitudes que modifican datos pasan por una verificación de origen y un límite de tasa en el middleware, con excepciones deliberadas para los webhooks de Stripe y Resend, que se autentican por firma, y para MCP, que se autentica por clave
-- **Validación en el borde**: los esquemas de Zod protegen cada ruta y cada entrada de las herramientas MCP, así que una fecha como `2026-02-31` se rechaza con un mensaje claro en lugar de convertirse en una factura incorrecta
+- **Un subdominio por comercio**: cada tienda vive en su propio subdominio de getorbys.com, así el link que el local comparte es suyo y fácil de pasar por WhatsApp o Instagram
+- **Una carta que entiende cada rubro**: variantes, agregados y venta por peso, para que la misma tienda le sirva a un kiosco, a un restó o a una verdulería
+- **Cobro con Mercado Pago y 0% de comisión por pedido**: cada venta es del comercio
+- **Pedidos en vivo y comandas**: los pedidos llegan a un tablero en vivo y se imprimen como comanda para la cocina o el mostrador
+- **Fidelidad y caja en el mismo panel**: puntos para los clientes y la caja del día junto a los pedidos y la carta
+- **Supabase con row level security**: Postgres, autenticación y storage en un solo servicio, con las reglas de acceso en la base de datos
 
-<Callout type="info" title="Por qué MCP en la misma app">
-  Duplicar las reglas del dominio en un segundo servicio habría significado dos lugares que mantener
-  correctos. Al reutilizar la misma capa de datos, el asistente y la interfaz web no pueden
-  discrepar sobre lo que un usuario tiene permitido hacer.
+<Callout type="info" title="Por qué 0% de comisión">
+  Las apps de delivery se quedan con una parte de cada pedido. Orbys no: el local cobra con Mercado
+  Pago y lo que vende es suyo, así que vender más no le cuesta más.
 </Callout>
 
 ## Aprendizajes
 
-La multi-tenencia es primero un problema de base de datos. Cuando el aislamiento es una política, olvidarse un `where company_id` deja de ser una fuga de datos.
+Un local de barrio no compra software, compra tiempo. Si armar la tienda lleva más de una tarde, no se arma, y apuntar a los diez minutos ordena todo el producto.
 
-Una API para máquinas es una superficie de producto. Diseñar las herramientas MCP me obligó a nombrar con claridad las operaciones del dominio, y eso ordenó también el código web.
+Cada rubro vende distinto. Una verdulería vende por kilo, un restó vende con agregados y una panadería toma encargos, y modelarlo desde el principio evita una tienda que solo sirve para un tipo de local.
 
-Las excepciones a una regla de seguridad tienen que ser explícitas y cortas. Una lista de tres rutas que saltean la verificación de origen es fácil de revisar; una implícita no.
-
-Y las partes aburridas se construyen temprano. Los días de calendario frente a los timestamps, los límites de tasa y la invalidación de caché no entusiasman, y de ahí sale la confianza en un producto de facturación.
+Y lo que sostiene a un comercio es que el cliente vuelva. Los pedidos resuelven la venta de hoy; los puntos son los que traen la siguiente.
