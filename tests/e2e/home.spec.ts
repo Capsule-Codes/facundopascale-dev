@@ -1,5 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+const VIDEOS = [
+  {
+    href: 'https://www.youtube.com/watch?v=ax4pTTDqvHw',
+    title: 'Mi socio es maître en la Riviera. Yo nunca trabajé en un hotel.',
+  },
+  {
+    href: 'https://www.youtube.com/watch?v=1McIOCX0IwM',
+    title: 'Me quedé sin trabajo de un día para el otro. Esto es lo que haría distinto',
+  },
+];
+
 const COPY = {
   es: {
     h1: 'Software que se diseña antes de construirse.',
@@ -117,6 +128,25 @@ test.describe('home', () => {
         await page.locator('section#agency [data-testimonials]').hover();
         await page.clock.runFor(20_000);
         expect(await visibleIndex()).toBe(second);
+      });
+
+      test('content section lists both YouTube videos and links the channel', async ({ page }) => {
+        await page.goto(`/${locale}/`);
+        const block = page.locator('section#content [data-youtube-videos]');
+        const videos = block.locator('li a');
+        await expect(videos).toHaveCount(VIDEOS.length);
+        for (const [i, v] of VIDEOS.entries()) {
+          const link = videos.nth(i);
+          await expect(link).toHaveAttribute('href', v.href);
+          await expect(link).toHaveAttribute('target', '_blank');
+          await expect(link).toHaveAttribute('rel', /noopener/);
+          await expect(link).toContainText(v.title);
+        }
+        await expect(block.locator('iframe')).toHaveCount(0);
+        await expect(block.locator('a[href="https://youtube.com/@facundopascale"]')).toHaveCount(1);
+        await expect(
+          page.locator('footer a[href="https://youtube.com/@facundopascale"]')
+        ).toHaveText('YouTube');
       });
 
       test('contact section has a primary call to action', async ({ page }) => {
